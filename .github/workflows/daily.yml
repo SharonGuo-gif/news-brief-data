@@ -33,7 +33,7 @@ jobs:
       - name: Point config to available CJK fonts
         run: |
           python3 - <<'PY'
-          import json, glob
+          import json, glob, os
           p = "pipeline/config.json"
           c = json.load(open(p, encoding="utf-8"))
           reg = glob.glob("/usr/share/fonts/**/NotoSansCJK-Regular.ttc", recursive=True)
