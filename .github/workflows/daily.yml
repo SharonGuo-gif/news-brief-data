@@ -38,6 +38,7 @@ jobs:
           c = json.load(open(p, encoding="utf-8"))
           reg = glob.glob("/usr/share/fonts/**/NotoSansCJK-Regular.ttc", recursive=True)
           bold = glob.glob("/usr/share/fonts/**/NotoSansCJK-Bold.ttc", recursive=True)
+          c["output_root"] = os.path.abspath("data/每天获取最新新闻")
           if reg: c["video"]["font_path"] = reg[0]
           if bold: c["video"]["font_bold"] = bold[0]
           json.dump(c, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
