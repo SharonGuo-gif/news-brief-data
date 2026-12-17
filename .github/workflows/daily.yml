@@ -1,0 +1,60 @@
+name: daily-news
+
+on:
+  schedule:
+    - cron: "0 0 * * *"   # UTC 00:00 = 北京时间 08:00
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-news
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python3 -m pip install --quiet requests beautifulsoup4 feedparser edge-tts imageio-ffmpeg pillow
+          if [ ! -f /usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc ]; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk
+          fi
+
+      - name: Point config to available CJK fonts
+        run: |
+          python3 - <<'PY'
+          import json, glob
+          p = "pipeline/config.json"
+          c = json.load(open(p, encoding="utf-8"))
+          reg = glob.glob("/usr/share/fonts/**/NotoSansCJK-Regular.ttc", recursive=True)
+          bold = glob.glob("/usr/share/fonts/**/NotoSansCJK-Bold.ttc", recursive=True)
+          if reg: c["video"]["font_path"] = reg[0]
+          if bold: c["video"]["font_bold"] = bold[0]
+          json.dump(c, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+          print(c["video"]["font_path"], c["video"]["font_bold"])
+          PY
+
+      - name: Collect news + make videos
+        run: |
+          python3 pipeline/pipeline.py || echo "pipeline exited with $? (continue to build what we have)"
+
+      - name: Build site data
+        run: python3 tools/build_site.py
+
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "auto: daily news $(TZ=Asia/Shanghai date +%F)" || echo "nothing to commit"
+          git push

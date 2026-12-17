@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "state_file": "state.json",
+  "output_root": "data/每天获取最新新闻",
+  "industries": [
+    "AI",
+    "财经",
+    "硬件",
+    "广州政策"
+  ],
+  "items": {
+    "min": 2,
+    "max": 12,
+    "hours_per_item": 2,
+    "first_run_hours": 24,
+    "window_max_hours": 72
+  },
+  "collect": {
+    "connect_timeout": 12,
+    "read_timeout": 20,
+    "retries": 2,
+    "detail_limit_per_source": 18,
+    "detail_workers": 8
+  },
+  "llm": {
+    "provider": "auto",
+    "base_url": "http://127.0.0.1:11434",
+    "model": "qwen2.5:3b-instruct",
+    "fallback_models": [
+      "qwen2.5:1.5b-instruct"
+    ],
+    "timeout_s": 20,
+    "max_candidates": 12,
+    "max_chars_per_item": 300,
+    "industry_time_budget_s": 80,
+    "insight_enabled": true,
+    "insight_timeout_s": 15,
+    "insight_max_items": 12
+  },
+  "video": {
+    "enabled": true,
+    "voice": "zh-CN-YunxiNeural",
+    "rate": "+10%",
+    "width": 1280,
+    "height": 720,
+    "fps": 25,
+    "target_seconds": 300,
+    "min_seconds": 250,
+    "max_seconds": 360,
+    "chars_per_second": 4.4,
+    "cps_by_industry": {
+      "广州政策": 3.55,
+      "硬件": 4.0
+    },
+    "font_path": "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
+    "font_bold": "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc",
+    "preset": "veryfast",
+    "crf": 23
+  },
+  "retention_days": 14,
+  "log_dir": "logs"
+}

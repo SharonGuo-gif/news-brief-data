@@ -1,0 +1,370 @@
+{
+  "_comment": "类型：rss / wscn / sina7x24 / html_list。html_list 需 link_pattern + detail 抓正文。顶层键即行业目录名，label 为展示名。",
+  "AI": {
+    "color": "#3B6FF5",
+    "label": "AI 新动向",
+    "drop_title_pattern": "(参会指南|研讨会|论坛|峰会|闭门会|发布会报名|邀请函)",
+    "keywords": [
+      "大模型",
+      "模型",
+      "智能体",
+      "Agent",
+      "多模态",
+      "具身",
+      "机器人",
+      "算力",
+      "推理",
+      "训练",
+      "开源",
+      "芯片",
+      "端侧",
+      "落地",
+      "发布",
+      "突破",
+      "融资",
+      "监管",
+      "基准"
+    ],
+    "sources": [
+      {
+        "name": "量子位",
+        "type": "rss",
+        "url": "https://www.qbitai.com/feed",
+        "weight": 3
+      },
+      {
+        "name": "智东西",
+        "type": "html_list",
+        "url": "https://www.zhidx.com/",
+        "weight": 3,
+        "encoding": "utf-8",
+        "link_pattern": "zhidx\\.com/p/\\d+\\.html",
+        "detail": true
+      },
+      {
+        "name": "InfoQ 中文",
+        "type": "rss",
+        "url": "https://www.infoq.cn/feed",
+        "weight": 2
+      },
+      {
+        "name": "雷锋网",
+        "type": "rss",
+        "url": "https://www.leiphone.com/feed",
+        "weight": 2
+      },
+      {
+        "name": "TechCrunch AI",
+        "type": "rss",
+        "url": "https://techcrunch.com/category/artificial-intelligence/feed/",
+        "weight": 2
+      },
+      {
+        "name": "IT之家",
+        "type": "rss",
+        "url": "https://www.ithome.com/rss/",
+        "weight": 2,
+        "title_filter": [
+          "AI",
+          "大模型",
+          "智能",
+          "模型",
+          "算力",
+          "OpenAI",
+          "英伟达",
+          "机器人",
+          "生成"
+        ]
+      }
+    ]
+  },
+  "财经": {
+    "color": "#D9483B",
+    "label": "财经新动态",
+    "keywords": [
+      "降息",
+      "加息",
+      "利率",
+      "汇率",
+      "央行",
+      "财政",
+      "关税",
+      "通胀",
+      "CPI",
+      "PMI",
+      "就业",
+      "美联储",
+      "股市",
+      "债市",
+      "IPO",
+      "并购",
+      "财报",
+      "营收",
+      "净利",
+      "楼市",
+      "监管",
+      "黄金",
+      "原油",
+      "出口",
+      "外资"
+    ],
+    "sources": [
+      {
+        "name": "第一财经",
+        "type": "html_list",
+        "url": "https://www.yicai.com/news/",
+        "weight": 3,
+        "encoding": "utf-8",
+        "link_pattern": "/news/\\d+\\.html$",
+        "detail": true
+      },
+      {
+        "name": "华尔街见闻快讯",
+        "type": "wscn",
+        "url": "https://api-one-wscn.awtmt.com/apiv1/content/lives?channel=global-channel&client=pc&limit=40",
+        "weight": 2
+      },
+      {
+        "name": "新浪财经7x24",
+        "type": "sina7x24",
+        "url": "https://zhibo.sina.com.cn/api/zhibo/feed?page=1&page_size=40&zhibo_id=152&tag_id=0",
+        "weight": 1
+      },
+      {
+        "name": "CNBC",
+        "type": "rss",
+        "url": "https://www.cnbc.com/id/100003114/device/rss/rss.html",
+        "weight": 2
+      }
+    ]
+  },
+  "硬件": {
+    "color": "#1F9D6B",
+    "label": "硬件前沿",
+    "keywords": [
+      "芯片",
+      "制程",
+      "工艺",
+      "流片",
+      "封装",
+      "HBM",
+      "光刻",
+      "良率",
+      "产能",
+      "供货",
+      "涨价",
+      "缺货",
+      "参考设计",
+      "方案",
+      "设计",
+      "EDA",
+      "PCB",
+      "原理图",
+      "固件",
+      "驱动",
+      "MCU",
+      "RISC-V",
+      "SoC",
+      "电源",
+      "散热",
+      "接口",
+      "传感",
+      "开发板",
+      "仿真",
+      "原型",
+      "打样",
+      "研发",
+      "工程师",
+      "订单"
+    ],
+    "sources": [
+      {
+        "name": "快科技",
+        "type": "html_list",
+        "url": "https://news.mydrivers.com/",
+        "weight": 2,
+        "encoding": "utf-8",
+        "link_pattern": "mydrivers\\.com/\\d+/\\d+/\\d+\\.htm$",
+        "detail": true
+      },
+      {
+        "name": "智东西",
+        "type": "html_list",
+        "url": "https://www.zhidx.com/",
+        "weight": 3,
+        "encoding": "utf-8",
+        "link_pattern": "zhidx\\.com/p/\\d+\\.html",
+        "detail": true
+      },
+      {
+        "name": "C114通信网",
+        "type": "html_list",
+        "url": "https://www.c114.com.cn/news/",
+        "weight": 2,
+        "encoding": "gb18030",
+        "link_pattern": "c114\\.com\\.cn/.+/a\\d{6,}\\.html",
+        "detail": true
+      },
+      {
+        "name": "半导体行业观察",
+        "type": "html_list",
+        "url": "https://www.ijiwei.com/",
+        "weight": 3,
+        "encoding": "utf-8",
+        "link_pattern": "/n/\\d+$",
+        "detail": true
+      },
+      {
+        "name": "TechPowerUp",
+        "type": "rss",
+        "url": "https://www.techpowerup.com/rss/news",
+        "weight": 2
+      },
+      {
+        "name": "Tom's Hardware",
+        "type": "rss",
+        "url": "https://www.tomshardware.com/feeds/all",
+        "weight": 2
+      },
+      {
+        "name": "IT之家",
+        "type": "rss",
+        "url": "https://www.ithome.com/rss/",
+        "weight": 2,
+        "title_filter": [
+          "芯片",
+          "显卡",
+          "处理器",
+          "主板",
+          "电源",
+          "存储",
+          "内存",
+          "SSD",
+          "CPU",
+          "GPU",
+          "Intel",
+          "AMD",
+          "英伟达",
+          "高通",
+          "联发科",
+          "国产",
+          "开发板",
+          "RISC-V",
+          "EDA"
+        ]
+      }
+    ]
+  },
+  "广州政策": {
+    "color": "#C08A12",
+    "label": "广州民生政策",
+    "drop_title_pattern": "(荣获|获奖|评比|大赛|竞赛|征文|摄影|书画|夏令营|研学|培训班|授课|座谈|调研|参观|演练|启动仪式|揭牌|签约仪式|宣传周|运动会|篮球|足球|诵读|表彰|名单公布|一封信|寄语|致辞|感谢信|公开信|结果公示|情况公示|举行|召开|博览会|论文集|健康教育周|常务会议|冠军|特奥|冰壶|普法|法治人社|证书|工作室|课例|课题|立项)",
+    "window_min_hours": 168,
+    "dedupe_days": 4,
+    "keywords": [
+      "社保",
+      "医保",
+      "公积金",
+      "住房",
+      "保障房",
+      "公租房",
+      "学位",
+      "入学",
+      "中考",
+      "高考",
+      "教育",
+      "就业",
+      "招聘",
+      "补贴",
+      "养老",
+      "托育",
+      "生育",
+      "医保报销",
+      "交通",
+      "地铁",
+      "公交",
+      "停车",
+      "电动自行车",
+      "水价",
+      "电价",
+      "燃气",
+      "物业",
+      "加装电梯",
+      "户籍",
+      "落户",
+      "低保",
+      "残疾",
+      "医院",
+      "挂号",
+      "收费",
+      "价格",
+      "民心",
+      "便民"
+    ],
+    "sources": [
+      {
+        "name": "广州市政策解读",
+        "type": "html_list",
+        "url": "https://www.gz.gov.cn/zwgk/zcjd/index.html",
+        "weight": 3,
+        "encoding": "utf-8",
+        "link_pattern": "post_\\d+\\.html$",
+        "detail": true
+      },
+      {
+        "name": "广州市教育局政策解读",
+        "type": "html_list",
+        "url": "https://jyj.gz.gov.cn/yw/zcjd/index.html",
+        "weight": 3,
+        "encoding": "utf-8",
+        "link_pattern": "zcjd/content/post_\\d+\\.html$",
+        "detail": true
+      },
+      {
+        "name": "广州市教育局通知公告",
+        "type": "html_list",
+        "url": "https://jyj.gz.gov.cn/yw/tzgg/index.html",
+        "weight": 2,
+        "encoding": "utf-8",
+        "link_pattern": "tzgg/content/post_\\d+\\.html$",
+        "detail": true
+      },
+      {
+        "name": "广州市民政局动态",
+        "type": "html_list",
+        "url": "https://mzj.gz.gov.cn/dt/mzdt/index.html",
+        "weight": 1,
+        "encoding": "utf-8",
+        "link_pattern": "mzdt/content/post_\\d+\\.html$",
+        "detail": true
+      },
+      {
+        "name": "广州市卫健委动态",
+        "type": "html_list",
+        "url": "https://wjw.gz.gov.cn/xxgk/zfxxgkml/zfxxgkml/gzdt/index.html",
+        "weight": 1,
+        "encoding": "utf-8",
+        "link_pattern": "gzdt/content/post_\\d+\\.html$",
+        "detail": true
+      },
+      {
+        "name": "广州市人社局动态",
+        "type": "html_list",
+        "url": "https://rsj.gz.gov.cn/zwdt/gzdt/index.html",
+        "weight": 1,
+        "encoding": "utf-8",
+        "link_pattern": "gzdt/content/post_\\d+\\.html$",
+        "detail": true
+      },
+      {
+        "name": "广州市政府文件",
+        "type": "html_list",
+        "url": "https://www.gz.gov.cn/zwgk/fggw/szfwj/mindex.html",
+        "weight": 2,
+        "encoding": "utf-8",
+        "link_pattern": "/zwgk/fggw/szfwj/content/post_\\d+\\.html$",
+        "detail": true
+      }
+    ]
+  }
+}
