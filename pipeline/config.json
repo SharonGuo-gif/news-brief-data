@@ -1,7 +1,7 @@
 {
   "version": 1,
   "state_file": "state.json",
-  "output_root": "data/每天获取最新新闻",
+  "output_root": "/home/runner/work/news-brief-data/news-brief-data/data/每天获取最新新闻",
   "industries": [
     "AI",
     "财经",
