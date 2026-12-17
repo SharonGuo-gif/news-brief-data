@@ -25,7 +25,7 @@ jobs:
 
       - name: Install dependencies
         run: |
-          python3 -m pip install --quiet requests beautifulsoup4 feedparser edge-tts imageio-ffmpeg pillow
+          python3 -m pip install --quiet requests beautifulsoup4 feedparser edge-tts imageio-ffmpeg pillow lxml
           if [ ! -f /usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc ]; then
             sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk
           fi
