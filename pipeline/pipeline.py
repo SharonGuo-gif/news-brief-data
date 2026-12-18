@@ -13,6 +13,7 @@ import traceback
 from datetime import datetime, timedelta, timezone
 
 import collectors
+import copyfmt
 import ranker
 import video_maker
 
@@ -382,13 +383,15 @@ def main():
                     "rank": i + 1, "id": it["id"], "title": it["title"], "url": it["url"],
                     "source": it["source"], "published_at": it["published_at"],
                     "out_of_window": bool(it.get("out_of_window")),
-                    "summary": it.get("summary") or "", "script": it.get("summary_script") or "",
-                    "insight": it.get("insight") or "",
+                    "summary": it.get("summary") or "",
+                    "script": copyfmt.format_copy(it.get("summary_script") or "", "script"),
+                    "insight": copyfmt.format_copy(it.get("insight") or "", "insight"),
                     "reason": it.get("reason") or "", "is_trend": bool(it.get("is_trend")),
                     "cluster_count": it.get("cluster_count", 1),
                     "rule_score": it.get("rule_score"),
                     "final_score": it.get("final_score"),
-                    "body": (it.get("body") or "")[:800],
+                    "body": copyfmt.format_copy((it.get("body") or "")[:800], "body"),
+                    "copy_format": 2,
                 } for i, it in enumerate(items)],
             }
             save_json(os.path.join(ind_dir, "news.json"), payload)
