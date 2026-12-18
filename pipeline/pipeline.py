@@ -14,6 +14,7 @@ from datetime import datetime, timedelta, timezone
 
 import collectors
 import copyfmt
+import insight as insight_maker
 import ranker
 import video_maker
 
@@ -273,6 +274,11 @@ def run_industry(industry, ind_cfg, cfg, window, n_target, log, want_video):
                                                            cfg["video"].get("chars_per_second", 4.4))
     budget = int(cfg["video"].get("target_seconds", 300) * cps)
     ranker.build_scripts(final, n_target, budget)
+    # 对外展示的「这条到底在说什么」统一成「发生了什么 + 跟我有什么关系」两段
+    for it in final:
+        it["insight"] = insight_maker.make_insight(
+            it.get("title", ""), it.get("body") or it.get("summary") or "",
+            industry, it.get("source", ""))
     return final, errors, model, gap_h
 
 

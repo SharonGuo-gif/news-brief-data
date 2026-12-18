@@ -182,7 +182,16 @@ def format_copy(text: str, kind: str = "body") -> str:
     paras = _paragraphs(text, kind)
     if not paras:
         return ""
-    return "\n\n".join(_highlight_sentence(p) for p in paras)
+    out_paras = []
+    for p in paras:
+        out = _highlight_sentence(p)
+        # 解读的「发生了什么」如果没命中任何关键词/数字，就把整句事实标重点，保证每条都有视觉抓手
+        if kind == "insight" and "[[" not in out and p.startswith("发生了什么："):
+            rest = p[len("发生了什么："):].strip()
+            if rest:
+                out = "发生了什么：[[" + "b:" + rest + "]]"
+        out_paras.append(out)
+    return "\n\n".join(out_paras)
 
 
 def plain(text: str) -> str:
